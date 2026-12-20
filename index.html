@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <title>صحتي برو</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-soft: #ccfbf1;
+      --blue: #0284c7;
+      --amber: #d97706;
+      --purple: #7c3aed;
+      --text: #0f172a;
+      --muted: #64748b;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px 14px 48px; }
+    .wrap { max-width: 480px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .topbar h1 { margin: 0; font-size: 21px; color: var(--primary); }
+    .card { background: var(--card); border-radius: 16px; padding: 15px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06); }
+    .card h2 { margin: 0 0 10px; font-size: 16px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 9px 0 4px; }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 11px; font-size: 15px; background: #fff; color: var(--text); }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    button { border: 0; border-radius: 11px; padding: 10px 13px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-p { background: var(--primary); color: #fff; width: 100%; margin-top: 12px; }
+    .btn-b { background: var(--blue); color: #fff; }
+    .btn-a { background: var(--amber); color: #fff; }
+    .btn-v { background: var(--purple); color: #fff; }
+    .btn-g { background: #e2e8f0; color: var(--text); padding: 8px 11px; font-size: 12px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 9px; }
+    .big { font-size: 22px; font-weight: 800; }
+    .muted { font-size: 13px; color: var(--muted); }
+    .bar { height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 8px 0; }
+    .bar i { display: block; height: 100%; width: 0%; background: var(--primary); transition: width 0.2s; }
+    .bar.b i { background: var(--blue); }
+    .bar.a i { background: var(--amber); }
+    .pill { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px; text-align: center; }
+    .pill b { display: block; font-size: 15px; color: var(--text); }
+    .pill span { font-size: 11px; color: var(--muted); }
+    .item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; gap: 8px; }
+    .item:last-child { border-bottom: 0; }
+    .note { background: var(--primary-soft); color: #115e59; padding: 10px 12px; border-radius: 11px; font-size: 12px; line-height: 1.6; margin-top: 10px; }
+    .err { color: var(--danger); font-size: 13px; margin-top: 8px; }
+    .hide { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <h1>صحتي برو</h1>
+      <button id="editBtn" class="btn-g hide" type="button">تعديل بياناتي</button>
+    </div>
+
+    <div id="setupView" class="card">
+      <h2>إعداد خطتك الصحية الكاملة</h2>
+      <p class="muted">أدخل بياناتك ليحسب التطبيق السعرات والماكروز والماء والمدة المتوقعة للوصول لوزنك المستهدف.</p>
+      <label for="fName">الاسم</label>
+      <input id="fName" type="text" placeholder="مثال: الياس" />
+      <div class="g2">
+        <div>
+          <label for="fWeight">وزنك الحالي (كجم)</label>
+          <input id="fWeight" type="number" step="0.1" placeholder="82" />
+        </div>
+        <div>
+          <label for="fTarget">الوزن المستهدف (كجم)</label>
+          <input id="fTarget" type="number" step="0.1" placeholder="74" />
+        </div>
+      </div>
+      <div class="g2">
+        <div>
+          <label for="fHeight">الطول (سم)</label>
+          <input id="fHeight" type="number" placeholder="175" />
+        </div>
+        <div>
+          <label for="fAge">العمر (سنة)</label>
+          <input id="fAge" type="number" placeholder="24" />
+        </div>
+      </div>
+      <div class="g2">
+        <div>
+          <label for="fSex">الجنس</label>
+          <select id="fSex">
+            <option value="male">ذكر</option>
+            <option value="female">أنثى</option>
+          </select>
+        </div>
+        <div>
+          <label for="fSteps">هدف الخطوات اليومي</label>
+          <input id="fSteps" type="number" step="500" value="8000" />
+        </div>
+      </div>
+      <label for="fAct">مستوى النشاط اليومي</label>
+      <select id="fAct">
+        <option value="1.2">قليل الحركة (مكتبي)</option>
+        <option value="1.375" selected>خفيف (1–3 أيام/أسبوع)</option>
+        <option value="1.55">متوسط (3–5 أيام/أسبوع)</option>
+        <option value="1.725">عالٍ (6–7 أيام/أسبوع)</option>
+      </select>
+      <label for="fDiet">نظامك الغذائي المفضل</label>
+      <select id="fDiet">
+        <option value="balanced" selected>متوازن (30% بروتين • 40% كارب • 30% دهون)</option>
+        <option value="highprotein">عالي البروتين (35% بروتين • 35% كارب • 30% دهون)</option>
+        <option value="lowcarb">قليل الكارب (35% بروتين • 20% كارب • 45% دهون)</option>
+        <option value="keto">كيتو (25% بروتين • 5% كارب • 70% دهون)</option>
+        <option value="med">متوسطي (25% بروتين • 45% كارب • 30% دهون)</option>
+      </select>
+      <div class="note">مخصص للبالغين (18+). يلتزم التطبيق بحد أدنى آمن للسعرات (1200 للإناث و1500 للذكور)؛ استشر طبيباً عند وجود مرض مزمن أو دوخة مستمرة.</div>
+      <button id="saveProfileBtn" class="btn-p" type="button">حفظ الخطة وبدء المتابعة</button>
+      <div id="setupErr" class="err"></div>
+    </div>
+
+    <div id="appView" class="hide">
+      <div class="card">
+        <div id="helloTitle" class="big">أهلاً</div>
+        <div id="bodyStats" class="muted"></div>
+        <div class="bar"><i id="calBar"></i></div>
+        <div id="calSummary" class="muted"></div>
+        <div class="g3" style="margin-top:10px">
+          <div class="pill"><b id="pGram">0 جم</b><span>بروتين</span></div>
+          <div class="pill"><b id="cGram">0 جم</b><span>كارب</span></div>
+          <div class="pill"><b id="fGram">0 جم</b><span>دهون</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>تثبيت التطبيق على جوالك</h2>
+        <div class="muted">لتفعيل التثبيت الكامل في Chrome ارفع ملف icon-512.png مرة واحدة داخل مستودع sehati-pro.</div>
+        <div class="row">
+          <button id="installBtn" class="btn-b hide" type="button">تثبيت التطبيق الآن</button>
+          <button id="genIconBtn" class="btn-g" type="button">توليد أيقونة icon-512.png</button>
+        </div>
+        <div id="installMsg" class="muted" style="margin-top:6px"></div>
+      </div>
+
+      <div class="card">
+        <h2>عدّاد شرب الماء</h2>
+        <div id="waterTxt" class="big">0 / 2500 مل</div>
+        <div class="bar b"><i id="waterBar"></i></div>
+        <div class="row">
+          <button id="w250" class="btn-b" type="button">+250 مل (كوب)</button>
+          <button id="w500" class="btn-b" type="button">+500 مل (قارورة)</button>
+          <button id="wZero" class="btn-g" type="button">تصفير</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>عدّاد الخطوات والمزامنة</h2>
+        <div id="stepsTxt" class="big">0 / 8000 خطوة</div>
+        <div class="bar a"><i id="stepsBar"></i></div>
+        <div class="row">
+          <button id="sensorBtn" class="btn-a" type="button">تشغيل حساس المشي الحي</button>
+          <button id="s500" class="btn-g" type="button">+500</button>
+          <button id="s1000" class="btn-g" type="button">+1000</button>
+          <button id="sZero" class="btn-g" type="button">تصفير</button>
+        </div>
+        <div class="g2" style="margin-top:9px">
+          <input id="syncStepsIn" type="number" placeholder="رقم الخطوات من تطبيق المشي" />
+          <button id="syncStepsBtn" class="btn-g" type="button">مزامنة الرقم</button>
+        </div>
+        <div id="sensorMsg" class="muted" style="margin-top:6px">المتصفح لا يقرأ Google Fit أو Apple Health في الخلفية؛ استخدم الحساس الحي أثناء المشي أو أدخل رقم تطبيق صحتي هنا.</div>
+      </div>
+
+      <div class="card">
+        <h2>وجبات اليوم وتصوير الأكل</h2>
+        <div class="g2">
+          <input id="mealNameIn" type="text" placeholder="اسم الوجبة" />
+          <input id="mealCalIn" type="number" placeholder="السعرات" />
+        </div>
+        <button id="addMealBtn" class="btn-p" type="button">إضافة الوجبة</button>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid #e2e8f0">
+          <input id="aiKeyIn" type="password" placeholder="مفتاح Gemini API (يُحفظ بجوالك فقط)" />
+          <input id="aiFileIn" type="file" accept="image/*" capture="environment" class="hide" />
+          <button id="scanBtn" class="btn-v" type="button" style="width:100%;margin-top:8px">تصوير الوجبة وحساب السعرات</button>
+          <div id="scanMsg" class="muted" style="margin-top:6px"></div>
+        </div>
+        <div id="mealsBox" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card">
+        <h2>الصيام المتقطع والنوم</h2>
+        <div id="fastTxt" class="big">غير نشط</div>
+        <div class="row">
+          <button id="fastToggleBtn" class="btn-v" type="button">بدء صيام 16 ساعة</button>
+        </div>
+        <div class="g2" style="margin-top:10px">
+          <input id="sleepIn" type="number" step="0.5" placeholder="ساعات نوم الليلة" />
+          <button id="sleepBtn" class="btn-g" type="button">حفظ النوم</button>
+        </div>
+        <div id="sleepTxt" class="muted" style="margin-top:6px"></div>
+      </div>
+
